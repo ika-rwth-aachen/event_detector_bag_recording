@@ -1,0 +1,3 @@
+<library path="event_detector_bag_recording_plugin">
+  <class type="event_detector_bag_recording_plugin::RecordBagRule" base_class_type="event_detector::AnalysisRule" />
+</library>
