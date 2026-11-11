@@ -1,11 +1,13 @@
 # Event Detector Action Plugin | *Bag Recording*
 
 <p align="center">
-  <!--<img src="https://img.shields.io/github/v/release/ika-rwth-aachen/event_detector_bag_recording"/>-->
-  <img src="https://img.shields.io/github/license/ika-rwth-aachen/event_detector_bag_recording"/>
+  <a href="https://www.ros.org"><img src="https://img.shields.io/badge/ROS 2-jazzy-22314e"/></a>
+  <a href="https://github.com/ika-rwth-aachen/event_detector_bag_recording/releases/latest"><img src="https://img.shields.io/github/v/release/ika-rwth-aachen/event_detector_bag_recording"/></a>
+  <a href="https://github.com/ika-rwth-aachen/event_detector_bag_recording/blob/main/LICENSE"><img src="https://img.shields.io/github/license/ika-rwth-aachen/event_detector_bag_recording"/></a>
   <!--<a href="https://github.com/ika-rwth-aachen/event_detector_bag_recording/actions/workflows/docker-ros.yml"><img src="https://github.com/ika-rwth-aachen/event_detector_bag_recording/actions/workflows/docker-ros.yml/badge.svg"/></a>-->
+  <a href="https://github.com/ika-rwth-aachen/event_detector_bag_recording/actions/workflows/helm-oci.yml"><img src="https://github.com/ika-rwth-aachen/event_detector_bag_recording/actions/workflows/helm-oci.yml/badge.svg"/></a>
   <a href="https://ika-rwth-aachen.github.io/event_detector_bag_recording/"><img src="https://github.com/ika-rwth-aachen/event_detector_bag_recording/actions/workflows/docs.yml/badge.svg"/></a>
-  <img src="https://img.shields.io/badge/ROS 2-jazzy-293754"/>
+  <a href="https://github.com/ika-rwth-aachen/event_detector_bag_recording/actions/workflows/consistency.yml"><img src="https://github.com/ika-rwth-aachen/event_detector_bag_recording/actions/workflows/consistency.yml/badge.svg"/></a>
 </p>
 
 <p align="center">
@@ -20,7 +22,7 @@
 In order to give an example, with this action plugin you can automatically ...
 - buffer robot sensor data;
 - detect an incident somewhere in the ROS network (via another event detector running the [`event_detector_recording_trigger`](https://github.com/ika-rwth-aachen/event_detector_recording_trigger) plugin);
-- trigger the recording of all buffered topics leading up to and following the incident into a rosbag.
+- trigger the recording of all buffered topics leading up to and following the incident into a ROS 2 bag.
 
 The example illustrates that the event detector framework is highly modular and customizable.
 - You can process data of arbitrary ROS message type, including custom type definitions.
@@ -46,6 +48,11 @@ The concrete detection of an event and the concrete action to trigger are implem
 | Analysis Rule | Purpose |
 | --- | --- |
 | [`RecordBagRule`](./event_detector_bag_recording_plugin/README.md#recordbagrule) | record buffered data to a ROS 2 bag file on external `StartRecording` / `EndRecording` triggers |
+
+The `RecordBagRule` provides the following features:
+- **Triggered start of recording**: Starting the recording of a ROS 2 bag can be triggered by a dedicated [`StartRecording`](https://github.com/ika-rwth-aachen/event_detector_bag_recording_msgs/blob/main/event_detector_bag_recording_msgs/msg/StartRecording.msg) message sent by an event detector with the [`event_detector_recording_trigger`](https://github.com/ika-rwth-aachen/event_detector_recording_trigger) plugin.
+- **Triggered end of recording**: Ending the recording of a ROS 2 bag can be triggered by a dedicated [`EndRecording`](https://github.com/ika-rwth-aachen/event_detector_bag_recording_msgs/blob/main/event_detector_bag_recording_msgs/msg/EndRecording.msg) message sent by an event detector with the [`event_detector_recording_trigger`](https://github.com/ika-rwth-aachen/event_detector_recording_trigger) plugin. If not sent, the recording is stopped after the `end_time` defined in the `StartRecording` message.
+- **Remote triggering**: The `StartRecording` / `EndRecording` messages can originate anywhere in the ROS network, so any event detector with the [`event_detector_recording_trigger`](https://github.com/ika-rwth-aachen/event_detector_recording_trigger) plugin may implement an analysis rule that emits them.
 
 
 ## Installation
@@ -79,13 +86,6 @@ docker run --rm \
     ghcr.io/ika-rwth-aachen/event_detector_bag_recording:latest
 ``` -->
 
-## Features
-
-- **Triggered Start of Bag Recording**: Starting the recording of a ROS 2 bag can be triggered by a dedicated [StartRecording.msg](https://github.com/ika-rwth-aachen/event_detector_bag_recording_msgs) sent by an event_detector with [`event_detector_recording_trigger`](https://github.com/ika-rwth-aachen/event_detector_recording_trigger) plugin.
-- **Triggered End of Bag Recording**: Ending the recording of a rosbag can be triggered by a dedicated [EndRecording.msg](https://github.com/ika-rwth-aachen/event_detector_bag_recording_msgs) sent by an event_detector with [`event_detector_recording_trigger`](https://github.com/ika-rwth-aachen/event_detector_recording_trigger) plugin. 
-If not sent, the recording is stopped after the `end_time` defined in the `StartRecording.msg`.
-- **Remote Triggering**: The start and end recording messages can originate anywhere in the ROS network, so any event_detector with [`event_detector_recording_trigger`](https://github.com/ika-rwth-aachen/event_detector_recording_trigger) plugin may implement an analysis rule that can output the start and/or end recording messages.
-
 ## Documentation
 
 ### Code Documentation
@@ -116,7 +116,7 @@ Parameters of the core event detector are [documented here](https://github.com/i
 
 <details><summary><i>Click to show</i></summary>
 
-The bag recording plugin supports all ROS message types supported by the core event detector, see [*Supported data types*](https://github.com/ika-rwth-aachen/event_detector?tab=readme-ov-file#supported-data-types). Messages are written to the rosbag in their original serialized form.
+The bag recording plugin supports all ROS message types supported by the core event detector, see [*Supported data types*](https://github.com/ika-rwth-aachen/event_detector?tab=readme-ov-file#supported-data-types). Messages are written to the ROS 2 bag in their original serialized form.
 
 </details>
 
@@ -150,7 +150,7 @@ Development and maintenance of this repository are supported by the following pr
 
 | Project | Funding Institution | Grant Number |
 | --- | --- | --- |
-| [autotech.agil](https://www.autotechagil.de/) | 🇩🇪 Federal Ministry for Research, Technology and Space (BMFTR) | 1IS22088A |
+| [autotech.agil](https://www.autotechagil.de/) | 🇩🇪 Federal Ministry for Research, Technology and Space (BMFTR) | 01IS22088A |
 | [iEXODDUS](https://iexoddus-project.eu/) | 🇪🇺 European Union | 101146091 |
 
 <p>
