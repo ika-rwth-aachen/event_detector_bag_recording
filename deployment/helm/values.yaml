@@ -7,7 +7,6 @@ openadservice:
     NAME: event_detector_bag_recording_plugin
     # --- other -----
     LOG_LEVEL: info
-    USE_SIM_TIME: false
     PARAMS: /docker-ros/ws/install/event_detector_bag_recording_plugin/share/event_detector_bag_recording_plugin/config/params.yml
     STARTUP_STATE: None
   args:
