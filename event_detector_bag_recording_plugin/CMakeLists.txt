@@ -8,7 +8,6 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(event_detector REQUIRED)
 find_package(event_detector_bag_recording_msgs REQUIRED)
-find_package(geometry_msgs REQUIRED)
 find_package(pluginlib REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rosbag2_cpp REQUIRED)
@@ -16,13 +15,8 @@ find_package(rosbag2_storage_mcap REQUIRED)
 set_target_properties(rosbag2_storage_mcap::rosbag2_storage_mcap PROPERTIES
     INTERFACE_INCLUDE_DIRECTORIES ""
   )
-find_package(rosbag2_transport REQUIRED)
 find_package(rosgraph_msgs REQUIRED)
-find_package(tf2_geometry_msgs REQUIRED)
 find_package(tf2_msgs REQUIRED)
-find_package(tf2_ros REQUIRED)
-find_package(tf2 REQUIRED)
-find_package(vision_msgs REQUIRED)
 
 set(TARGET_NAME event_detector_bag_recording_plugin)
 
@@ -41,19 +35,13 @@ target_compile_features(${TARGET_NAME} PUBLIC c_std_99 cxx_std_17)
 ament_target_dependencies(${TARGET_NAME}
   event_detector
   event_detector_bag_recording_msgs
-  geometry_msgs
   pluginlib
   rclcpp
   rosbag2_cpp
   rosbag2_storage_mcap
   rosbag2_storage
-  rosbag2_transport
   rosgraph_msgs
-  tf2_geometry_msgs
   tf2_msgs
-  tf2_ros
-  tf2
-  vision_msgs
 )
 
 install(TARGETS ${TARGET_NAME}
