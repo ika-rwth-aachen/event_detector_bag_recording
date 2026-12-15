@@ -3,7 +3,7 @@
 <package format="3">
 
   <name>event_detector_bag_recording_plugin</name>
-  <version>1.1.0</version>
+  <version>1.1.1</version>
   <description>event_detector action plugin for writing data from buffer to rosbags</description>
   <license>Apache-2.0</license>
 
@@ -15,19 +15,13 @@
 
   <depend>event_detector</depend>
   <depend>event_detector_bag_recording_msgs</depend>
-  <depend>geometry_msgs</depend>
   <depend>pluginlib</depend>
   <depend>rclcpp</depend>
   <depend>rosbag2_cpp</depend>
-  <depend>rosbag2_transport</depend>
   <depend>rosbag2_storage_mcap</depend>
   <depend>rosbag2_storage</depend>
   <depend>rosgraph_msgs</depend>
-  <depend>vision_msgs</depend>
-  <depend>tf2_geometry_msgs</depend>
   <depend>tf2_msgs</depend>
-  <depend>tf2_ros</depend>
-  <depend>tf2</depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_cmake_clang_format</test_depend>
